@@ -547,6 +547,10 @@ it:{curLbl:"Valuta",welcome:"Bentornato, Jordan",usual:"Prenota il solito",nextT
 pt:{curLbl:"Moeda",welcome:"Que bom te ver de novo, Jordan",usual:"Agendar o de sempre",nextT:"Próximo horário livre",qSub:"{s} com {b} · {d} {t}",bookCut:"Agendar este corte com {b}"},
 ro:{curLbl:"Monedă",welcome:"Bine ai revenit, Jordan",usual:"Programează ca de obicei",nextT:"Următoarea oră liberă",qSub:"{s} cu {b} · {d} {t}",bookCut:"Programează tunsoarea asta cu {b}"}
 };
+/* Payment links for the plans, in order: Solo, Shop, Group.
+   Paste each plan's link from Stripe (or your payment service) between the quotes.
+   An empty link keeps that plan's button going to the sign-up form. */
+const PAY=["https://buy.stripe.com/test_3cI7sL9n90w91Cd1t15ZC00","https://buy.stripe.com/test_5kQ9AT8j56UxeoZfjR5ZC02","https://buy.stripe.com/test_7sY6oH56TceRa8JgnV5ZC01"];
 const NOT={en:"No free times left this day",es:"No quedan horas libres este día",fr:"Plus de créneau libre ce jour-là",de:"An diesem Tag ist nichts mehr frei",it:"Nessun orario libero in questo giorno",pt:"Sem horários livres neste dia",ro:"Nicio oră liberă în ziua asta"};
 for(const c in EXTRA)Object.assign(I18N[c],EXTRA[c],{noTimes:NOT[c]});
 let planSel=1;
@@ -618,7 +622,7 @@ function renderStatic(){
   $('#feats').innerHTML=T.F.map(([h,p],i)=>`<div class="feat">${icon(ICONS[i])}<h3>${h}</h3><p>${p}</p></div>`).join('');
   $('#flow').innerHTML=T.W.map(([b,p,s])=>`<div><span>${s}</span><b>${b}</b><p>${p}</p></div>`).join('');
   $('#ptabs').innerHTML=T.P.map(([n],i)=>`<button type="button" role="tab" data-p="${i}" aria-selected="${i===planSel}">${n}</button>`).join('');
-  $('#plans').innerHTML=T.P.map(([n,w,l],i)=>`<div class="plan${i===1?' top':''}${i===planSel?' on':''}"><h3>${n}</h3><p class="who">${w}</p><div class="price">${money(CUR[cur].plan[i])}<small> ${t('per')}</small></div><ul>${l.map(x=>`<li>${x}</li>`).join('')}</ul><a class="btn" href="#start">${t('start')}</a></div>`).join('');
+  $('#plans').innerHTML=T.P.map(([n,w,l],i)=>`<div class="plan${i===1?' top':''}${i===planSel?' on':''}"><h3>${n}</h3><p class="who">${w}</p><div class="price">${money(CUR[cur].plan[i])}<small> ${t('per')}</small></div><ul>${l.map(x=>`<li>${x}</li>`).join('')}</ul>${/^https:\/\//.test(PAY[i]||'')?`<a class="btn" href="${PAY[i]}" target="_blank" rel="noopener">${t('start')}</a>`:`<a class="btn" href="#start">${t('start')}</a>`}</div>`).join('');
   $('.fine').textContent=t('fine').replace('USD',cur);$('#cur').setAttribute('aria-label',t('curLbl'));$('#cur').value=cur;
   $('#qs').innerHTML=T.Q.map(([q,a],i)=>`<details${i?'':' open'}><summary>${q}</summary><p>${a}</p></details>`).join('');
 }
